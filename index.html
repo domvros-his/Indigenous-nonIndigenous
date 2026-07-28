@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Ποιος χωράει στο νέο κράτος;</title>
+<style>
+:root{
+  --ink:#30211c;
+  --muted:#705e56;
+  --paper:#f3e8dc;
+  --panel:#fffaf4;
+  --line:#d9c4b3;
+  --teal:#a34f35;
+  --teal-soft:#f2ddd4;
+  --rust:#7d3024;
+  --rust-soft:#efd3c9;
+  --gold:#aa7430;
+  --gold-soft:#f1e0c2;
+  --blue:#765548;
+  --blue-soft:#eaded7;
+  --shadow:0 18px 50px rgba(21,31,36,.12);
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.skip-link{position:fixed;left:12px;top:-80px;z-index:1000;background:#fff;padding:10px 14px;border-radius:8px}.skip-link:focus{top:12px}
+.app-header{position:sticky;top:0;z-index:40;background:rgba(91,37,28,.98);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.header-inner{max-width:1500px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:13px 24px}
+.school-line{font-size:.76rem;letter-spacing:.09em;color:#f3ded5;font-weight:700}
+.app-title{font-size:clamp(1.15rem,2.1vw,1.7rem);font-weight:800;line-height:1.2;margin-top:2px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.header-actions button{border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:999px;padding:8px 12px;font-weight:700}
+.header-actions button:hover,.header-actions button:focus-visible{background:#fff;color:var(--ink)}
+.progress-shell{height:5px;background:rgba(255,255,255,.13)}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#e1b061,#c76847);transition:width .25s}
+.layout{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;padding:24px}
+.case-rail{position:sticky;top:92px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.case-label{padding:20px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,var(--teal),#68281f);color:#fff}
+.case-label small{display:block;text-transform:uppercase;letter-spacing:.12em;font-weight:800;opacity:.78}
+.case-label strong{display:block;font-size:1.3rem;margin-top:3px}
+.stage-nav{display:grid;padding:10px}
+.stage-btn{appearance:none;border:0;background:transparent;text-align:left;padding:13px 14px;border-radius:13px;display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;color:var(--ink)}
+.stage-btn:hover{background:#f2f0ea}.stage-btn.active{background:var(--teal-soft);color:#103e3d;font-weight:800}
+.stage-btn .num{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-weight:800;background:#fff}
+.stage-btn.active .num{background:var(--teal);color:#fff;border-color:var(--teal)}
+.stage-btn .done{font-weight:900;color:var(--teal);opacity:0}.stage-btn.complete .done{opacity:1}
+.rail-note{padding:15px 20px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+.main{min-width:0}
+.stage{display:none}.stage.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:none}}
+.stage-hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(24px,4vw,50px);position:relative;overflow:hidden}
+.stage-hero:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-130px;top:-140px;background:var(--gold-soft);opacity:.65}
+.kicker{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:900;color:var(--rust)}
+h1,h2,h3{line-height:1.18}
+h1{font-size:clamp(1.35rem,3vw,2.8rem);max-width:880px;margin:.35em 0 .32em;letter-spacing:-.025em}
+h2{font-size:clamp(1.8rem,3.6vw,3.2rem);margin:.25em 0 .45em;letter-spacing:-.03em}
+h3{font-size:1.18rem;margin:.1em 0 .55em}
+.lead{font-size:clamp(1.05rem,1.7vw,1.35rem);max-width:880px;color:#38464b}
+.notice{border-left:5px solid var(--gold);background:var(--gold-soft);padding:15px 18px;border-radius:0 14px 14px 0;margin:22px 0}
+.workspace{display:grid;gap:18px;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 30px rgba(22,32,36,.07);padding:22px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.field{display:grid;gap:7px}.field label,.field-label{font-weight:800}.hint{font-size:.9rem;color:var(--muted)}
+input[type=text],textarea,select{width:100%;border:1px solid #bdb5a8;background:#fff;border-radius:12px;padding:11px 12px;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid rgba(163,79,53,.28);outline-offset:2px}
+.choice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.choice{position:relative}.choice input{position:absolute;opacity:0;pointer-events:none}.choice label{display:flex;height:100%;min-height:112px;flex-direction:column;justify-content:space-between;border:2px solid var(--line);background:#fff;border-radius:16px;padding:15px;cursor:pointer;transition:.15s}
+.choice label strong{font-size:1rem}.choice label span{font-size:.86rem;color:var(--muted)}
+.choice input:checked+label{border-color:var(--teal);background:var(--teal-soft);box-shadow:0 0 0 3px rgba(163,79,53,.12)}
+.action-row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:20px}
+.primary,.secondary,.ghost,.danger{border:0;border-radius:12px;padding:11px 16px;font-weight:850}
+.primary{background:var(--teal);color:#fff}.primary:hover{background:#7f3928}.secondary{background:var(--gold-soft);color:#5b4212}.ghost{background:#eeebe4;color:var(--ink)}.danger{background:var(--rust-soft);color:#7d2c1c}
+.source-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px}
+.source-tabs{display:grid;align-content:start;gap:8px}
+.source-tab{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:left;display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:center}
+.source-tab .letter{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#ece8df;font-weight:900}
+.source-tab.active{border-color:var(--rust);background:var(--rust-soft)}.source-tab.active .letter{background:var(--rust);color:#fff}
+.source-tab.reviewed:after{content:"✓";position:absolute}.source-tab{position:relative}.source-tab.reviewed:after{right:9px;top:7px;color:var(--teal);font-weight:900}
+.source-card{min-width:0}
+.source-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.badge{display:inline-block;padding:5px 9px;border-radius:999px;background:var(--blue-soft);color:#254c63;font-size:.78rem;font-weight:800}
+.source-media{background:#ebe7df;border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center}
+.source-media img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;border-radius:10px}.source-media video{width:100%;max-height:68vh;background:#111;border-radius:10px}
+.caption{white-space:pre-line;text-align:left;font-size:.88rem;color:var(--muted);margin-top:10px}
+details.source-text{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}details.source-text summary{padding:14px 16px;font-weight:850;cursor:pointer;background:#f5f2eb}details.source-text[open] summary{border-bottom:1px solid var(--line)}
+.full-text{white-space:pre-line;padding:18px;font-family:Georgia,"Times New Roman",serif;font-size:1.04rem;line-height:1.72}
+.review-box{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:18px;background:#faf8f2}
+.criteria-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:10px}.criterion{position:relative}.criterion input{position:absolute;opacity:0}.criterion label{height:100%;display:grid;place-items:center;text-align:center;padding:10px 8px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:.86rem;font-weight:750}.criterion input:checked+label{background:var(--teal-soft);border:2px solid var(--teal)}
+.confidence{display:flex;gap:8px;flex-wrap:wrap}.confidence label{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;cursor:pointer}.confidence input{margin-right:5px}
+.criteria-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.criterion-card{border-top:7px solid var(--teal);background:var(--panel);border-radius:16px;padding:17px;box-shadow:0 8px 26px rgba(22,32,36,.08);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.criterion-card:nth-child(2){border-top-color:var(--gold)}.criterion-card:nth-child(3){border-top-color:var(--blue)}.criterion-card:nth-child(4){border-top-color:var(--rust)}
+.evidence-chips{min-height:74px;display:flex;align-content:flex-start;gap:7px;flex-wrap:wrap;margin:12px 0}.evidence-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 9px;font-weight:850;font-size:.82rem}
+.weight-set{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.weight-set button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px}.weight-set button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.summary-panel{background:var(--ink);color:#fff;border-radius:18px;padding:20px}.summary-panel strong{color:#f3cf7f}
+.check-list{display:grid;gap:10px}.check-item{border:1px solid var(--line);border-radius:13px;background:#fff;padding:12px;display:flex;gap:10px;align-items:flex-start}.check-item input{margin-top:4px;transform:scale(1.18)}
+.rule-preview{border:2px dashed #b9ae9d;background:#faf7ef;border-radius:16px;padding:18px;font-family:Georgia,"Times New Roman",serif;font-size:1.14rem}
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.profile-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:13px}.profile-tag{display:inline-block;width:max-content;border-radius:999px;background:#eee9df;padding:4px 9px;font-size:.78rem;font-weight:800}.profile-card ul{margin:0;padding-left:20px}.decision-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.decision-row label{border:1px solid var(--line);padding:8px;border-radius:10px;text-align:center;cursor:pointer;background:#fff;font-size:.84rem}.decision-row input{position:absolute;opacity:0}.decision-row input:checked+label{background:var(--teal-soft);border:2px solid var(--teal)}
+.compare{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}.position-box{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}.arrow{display:grid;place-items:center;font-size:2rem;color:var(--rust)}
+.report-preview{border:1px solid var(--line);background:#fff;border-radius:18px;padding:22px}.report-preview dl{display:grid;grid-template-columns:190px 1fr;gap:8px 16px}.report-preview dt{font-weight:850}.report-preview dd{margin:0;white-space:pre-line}
+.modal{position:fixed;inset:0;background:rgba(11,18,22,.72);z-index:100;display:none;padding:20px;overflow:auto}.modal.open{display:grid;place-items:center}.modal-card{width:min(940px,100%);max-height:90vh;overflow:auto;background:var(--panel);border-radius:22px;padding:24px;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.close{border:0;background:#eeeae2;border-radius:50%;width:40px;height:40px;font-weight:900}
+.teacher-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0}.flow-step{background:#f0ece4;border-radius:12px;padding:10px;text-align:center;font-size:.84rem;font-weight:800}.credits{font-size:.92rem}.credits p{margin:.55em 0}
+footer{max-width:1500px;margin:0 auto;padding:8px 24px 28px;text-align:center;color:var(--muted);font-size:.87rem}
+
+.stage-hero>*{position:relative;z-index:1}
+.step-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.guide-item{background:#fff8f1;border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:15px;padding:14px 15px;box-shadow:0 7px 20px rgba(82,42,30,.06)}
+.guide-item:nth-child(2){border-top-color:var(--gold)}
+.guide-item:nth-child(3){border-top-color:var(--rust)}
+.guide-item strong{display:block;margin-bottom:5px;color:var(--rust)}
+.guide-item p{margin:0;font-size:.93rem;color:var(--muted)}
+
+#toast{position:fixed;right:18px;bottom:18px;background:var(--ink);color:#fff;padding:11px 15px;border-radius:11px;opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s;z-index:150}#toast.show{opacity:1;transform:none}
+#printReport{display:none}
+@media(max-width:1120px){.layout{grid-template-columns:1fr}.case-rail{position:static}.stage-nav{grid-template-columns:repeat(3,1fr)}.rail-note{display:none}.source-layout{grid-template-columns:1fr}.source-tabs{grid-template-columns:repeat(5,1fr)}.source-tab{grid-template-columns:1fr;text-align:center}.source-tab span:last-child{display:none}.criteria-board{grid-template-columns:repeat(2,1fr)}.teacher-flow{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.header-inner{grid-template-columns:1fr;padding:10px 14px}.header-actions{justify-content:flex-start}.header-actions button{font-size:.78rem;padding:7px 9px}.layout{padding:14px;gap:14px}.stage-nav{grid-template-columns:repeat(2,1fr)}.stage-btn{grid-template-columns:28px 1fr}.stage-btn .done{display:none}.stage-hero,.card{padding:18px}.grid-2,.grid-3,.grid-4,.choice-grid,.criteria-board,.case-grid{grid-template-columns:1fr}.criteria-grid{grid-template-columns:repeat(2,1fr)}.compare{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.report-preview dl{grid-template-columns:1fr}.source-tabs{grid-template-columns:repeat(5,1fr)}.source-tab{padding:8px}.teacher-flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.step-guide{grid-template-columns:1fr}}
+@media print{
+  body{background:#fff}.app-header,.layout,footer,.modal,#toast{display:none!important}#printReport{display:block!important;padding:0;color:#111;font-family:Arial,sans-serif}#printReport h1{font-size:24pt;letter-spacing:0}#printReport h2{font-size:15pt;margin-top:18pt;border-bottom:1px solid #777;padding-bottom:4pt}#printReport .print-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8pt}.print-block{break-inside:avoid}.print-small{font-size:8.5pt;color:#444}.print-source{font-size:9pt}.print-footer{margin-top:22pt;border-top:1px solid #999;padding-top:6pt;font-size:8pt}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Μετάβαση στο κύριο περιεχόμενο</a>
+<header class="app-header">
+  <div class="header-inner">
+    <div><div class="school-line">ΙΣΤΟΡΙΑ Γ ΓΥΜΝΑΣΙΟΥ – 1ο ΓΥΜΝΑΣΙΟ ΠΥΛΑΙΑΣ</div><div class="app-title">Ποιος χωράει στο νέο κράτος;</div></div>
+    <div class="header-actions"><button id="teacherBtn">Για τον/την εκπαιδευτικό</button><button id="creditsBtn">Συντελεστές</button><button id="printBtn">Εκτύπωση / PDF</button><button id="resetBtn">Αρχικοποίηση</button></div>
+  </div>
+  <div class="progress-shell"><div class="progress-bar" id="progressBar"></div></div>
+</header>
+<div class="layout">
+<aside class="case-rail" aria-label="Πλοήγηση φακέλου">
+  <div class="case-label"><small>Φάκελος δημόσιας απόφασης</small><strong>Αυτόχθονες &amp; Ετερόχθονες</strong></div>
+  <nav class="stage-nav" id="stageNav"></nav>
+  <div class="rail-note">Οι απαντήσεις αποθηκεύονται αυτόματα στη συγκεκριμένη συσκευή.</div>
+</aside>
+<main class="main" id="main">
+<section class="stage active" data-stage="0">
+  <div class="stage-hero">
+    <div class="kicker">Εργαστήριο ιστορικής απόφασης</div>
+    <h1>Δεν αναζητούμε απλώς ποιος είχε δίκιο. Σχεδιάζουμε έναν κανόνα και τον δοκιμάζουμε.</h1>
+    <p class="lead">Στο νέο ελληνικό κράτος, δημόσιες θέσεις διεκδικούσαν τόσο άνθρωποι από τις περιοχές που βρίσκονταν μέσα στα σύνορά του όσο και Έλληνες που είχαν έρθει από άλλες περιοχές. Η διαμάχη δεν αφορούσε μόνο την καταγωγή· αφορούσε τη δικαιοσύνη, την ικανότητα, την εξουσία και το ποιος ένιωθε ότι ανήκει στο κράτος.</p>
+    <div class="step-guide"><div class="guide-item"><strong>Τι θα κάνεις</strong><p>Θα πάρεις μια αρχική θέση, θα εξετάσεις πέντε πηγές, θα σχεδιάσεις έναν κανόνα και θα τον ελέγξεις.</p></div><div class="guide-item"><strong>Πώς θα εργαστείς</strong><p>Διάβαζε πρώτα τις οδηγίες κάθε βήματος, συζήτησε με την ομάδα σου και γράφε σύντομες, συγκεκριμένες απαντήσεις.</p></div><div class="guide-item"><strong>Γιατί το κάνουμε</strong><p>Για να δεις ότι η ιστορική σκέψη δεν είναι αποστήθιση: συνδέει τεκμήρια, κριτήρια, αποφάσεις και συνέπειες.</p></div></div>
+    <div class="notice"><strong>Κεντρικό ερώτημα:</strong> Με ποια κριτήρια θα έπρεπε να στελεχώνεται η δημόσια διοίκηση, ώστε το κράτος να είναι και αποτελεσματικό και δίκαιο;</div>
+    <div class="grid-2">
+      <div class="field"><label for="studentName">Ονοματεπώνυμο ή ομάδα</label><input id="studentName" type="text" autocomplete="name" placeholder="π.χ. Ομάδα 3"></div>
+      <div class="field"><label for="studentClass">Τμήμα</label><input id="studentClass" type="text" placeholder="π.χ. Γ4"></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Ο κανόνας του εργαστηρίου</h3>
+      <p>Κάθε θέση πρέπει να συνδέεται με τεκμήριο. Κάθε κανόνας πρέπει να δοκιμάζεται στις συνέπειές του. Η αναθεώρηση μιας άποψης δεν είναι λάθος· είναι ένδειξη ιστορικής σκέψης.</p>
+    </div>
+    <div class="action-row"><span class="hint">Χρόνος: περίπου 45–60 λεπτά σε ομάδες ή ατομικά.</span><button class="primary next-stage">Άνοιγμα του φακέλου</button></div>
+  </div>
+</section>
+
+<section class="stage" data-stage="1">
+  <div class="stage-hero"><div class="kicker">Αρχική τοποθέτηση</div><h2>Πριν δεις τις πηγές, ποια λύση σου φαίνεται πιο δίκαιη;</h2><p class="lead">Η αρχική θέση δεν βαθμολογείται. Θα τη συγκρίνεις με την τελική σου απόφαση.</p><div class="step-guide"><div class="guide-item"><strong>Τι κάνεις</strong><p>Επίλεξε μία από τις τέσσερις θέσεις και εξήγησε σε 2–3 προτάσεις ποιο κριτήριο θεωρείς σημαντικότερο.</p></div><div class="guide-item"><strong>Γιατί το κάνεις</strong><p>Καταγράφεις τη σκέψη σου πριν επηρεαστείς από τις πηγές. Έτσι θα διαπιστώσεις στο τέλος αν και γιατί άλλαξες άποψη.</p></div><div class="guide-item"><strong>Πότε ολοκληρώνεται</strong><p>Όταν έχεις επιλέξει θέση και έχεις γράψει συγκεκριμένη αιτιολόγηση, όχι μόνο «μου φαίνεται σωστό».</p></div></div></div>
+  <div class="workspace">
+    <div class="card">
+      <div class="choice-grid" id="initialChoices"></div>
+      <div class="field" style="margin-top:16px"><label for="initialReason">Γιατί επέλεξες αυτή τη θέση;</label><textarea id="initialReason" placeholder="Γράψε 2–3 προτάσεις. Ποιο κριτήριο θεωρείς σημαντικότερο;"></textarea></div>
+    </div>
+    <div class="card"><h3>Σύντομο γλωσσάρι</h3><div class="grid-3">
+      <div><strong>Αυτόχθονες</strong><p class="hint">Έλληνες που συνδέονταν με τις περιοχές του ανεξάρτητου κράτους και πρόβαλλαν αξιώσεις λόγω τόπου, συμμετοχής στον Αγώνα ή θυσιών.</p></div>
+      <div><strong>Ετερόχθονες</strong><p class="hint">Έλληνες που προέρχονταν από περιοχές έξω από τα τότε σύνορα και εγκαταστάθηκαν στο κράτος, συχνά με περισσότερη διοικητική μόρφωση.</p></div>
+      <div><strong>Τεκμήριο</strong><p class="hint">Συγκεκριμένο στοιχείο από μια πηγή που στηρίζει, περιορίζει ή ανατρέπει έναν ισχυρισμό.</p></div>
+    </div></div>
+    <div class="action-row"><button class="ghost prev-stage">Πίσω</button><button class="primary next-stage">Μετάβαση στις πηγές</button></div>
+  </div>
+</section>
+
+<section class="stage" data-stage="2">
+  <div class="stage-hero"><div class="kicker">Ακρόαση τεκμηρίων</div><h2>Τι αλλάζει κάθε πηγή στον τρόπο που σκέφτεσαι;</h2><p class="lead">Δεν απαντάς σε μια σειρά ίδιων ερωτήσεων. Για κάθε πηγή εντοπίζεις το κριτήριο που ενισχύει και καταγράφεις το συγκεκριμένο τεκμήριο.</p><div class="step-guide"><div class="guide-item"><strong>Τι κάνεις</strong><p>Μελέτησε διαδοχικά τις πηγές Α–Ε. Σε καθεμία επίλεξε κριτήριο, γράψε ένα συγκεκριμένο τεκμήριο και σημείωσε τι αλλάζει στη σκέψη σου.</p></div><div class="guide-item"><strong>Γιατί το κάνεις</strong><p>Μια πηγή δεν χρησιμεύει μόνο για περίληψη. Τη χρησιμοποιούμε για να στηρίξουμε, να περιορίσουμε ή να αμφισβητήσουμε μια θέση.</p></div><div class="guide-item"><strong>Πώς ελέγχεις την πρόοδο</strong><p>Πάτησε «Καταχώριση» σε κάθε πηγή. Όταν ολοκληρωθεί σωστά, εμφανίζεται ✓ στην αντίστοιχη καρτέλα.</p></div></div></div>
+  <div class="workspace"><div class="card source-layout"><div class="source-tabs" id="sourceTabs"></div><div class="source-card" id="sourceCard"></div></div>
+  <div class="action-row"><button class="ghost prev-stage">Πίσω</button><button class="primary next-stage">Στον πίνακα κριτηρίων</button></div></div>
+</section>
+
+<section class="stage" data-stage="3">
+  <div class="stage-hero"><div class="kicker">Στάθμιση</div><h2>Οι πηγές δεν δίνουν μία έτοιμη λύση. Φωτίζουν διαφορετικά κριτήρια.</h2><p class="lead">Δες πού τοποθέτησες τα τεκμήρια και αποφάσισε πόσο βάρος θα δώσεις σε κάθε κριτήριο.</p><div class="step-guide"><div class="guide-item"><strong>Τι κάνεις</strong><p>Παρατήρησε σε ποια κριτήρια τοποθετήθηκαν οι πηγές και όρισε για κάθε κριτήριο χαμηλό, μέτριο ή υψηλό βάρος.</p></div><div class="guide-item"><strong>Γιατί το κάνεις</strong><p>Τα ίδια ιστορικά στοιχεία μπορούν να οδηγήσουν σε διαφορετικές αποφάσεις, επειδή οι άνθρωποι δίνουν διαφορετική σημασία στη δικαιοσύνη, την ικανότητα ή την ενότητα.</p></div><div class="guide-item"><strong>Τι να προσέξεις</strong><p>Μην επιλέξεις «υψηλό» παντού. Δείξε καθαρά ποια κριτήρια προηγούνται και έλεγξε αν υποστηρίζονται από τις πηγές.</p></div></div></div>
+  <div class="workspace"><div class="criteria-board" id="criteriaBoard"></div><div class="summary-panel" id="weightSummary"></div>
+  <div class="action-row"><button class="ghost prev-stage">Πίσω</button><button class="primary next-stage">Σύνταξη κανόνα</button></div></div>
+</section>
+
+<section class="stage" data-stage="4">
+  <div class="stage-hero"><div class="kicker">Σχεδιασμός πολιτικής</div><h2>Σύνταξε έναν κανόνα για τις δημόσιες θέσεις.</h2><p class="lead">Η πρότασή σου είναι μαθητική άσκηση ιστορικής απόφασης, όχι η πραγματική ιστορική ρύθμιση. Προσπάθησε να συνδυάσεις αποτελεσματικότητα, δικαιοσύνη και συνοχή.</p><div class="step-guide"><div class="guide-item"><strong>Τι κάνεις</strong><p>Επίλεξε όσα δομικά στοιχεία χρειάζεσαι και γράψε τον κανόνα σου σε μία καθαρή πρόταση που θα μπορούσε να εφαρμοστεί σε όλους.</p></div><div class="guide-item"><strong>Γιατί το κάνεις</strong><p>Μια γενική γνώμη γίνεται ουσιαστική μόνο όταν μετατρέπεται σε σαφή κανόνα. Τότε φαίνονται οι ασάφειες και οι πιθανές συγκρούσεις.</p></div><div class="guide-item"><strong>Τι εξηγείς</strong><p>Γράψε ποιο πρόβλημα λύνει ο κανόνας και ποια νέα αδικία ίσως δημιουργήσει. Κανένας κανόνας δεν είναι χωρίς κόστος.</p></div></div></div>
+  <div class="workspace grid-2">
+    <div class="card"><h3>Δομικά στοιχεία του κανόνα</h3><div class="check-list" id="rulePieces"></div><div class="field" style="margin-top:14px"><label for="otherRulePiece">Άλλο στοιχείο</label><input id="otherRulePiece" type="text" placeholder="Πρόσθεσε δικό σου κριτήριο"></div></div>
+    <div class="card"><h3>Ο κανόνας μου</h3><div class="rule-preview" id="rulePreview">Επίλεξε στοιχεία ή γράψε τον δικό σου κανόνα.</div><div class="field" style="margin-top:14px"><label for="ruleText">Διατύπωση σε μία καθαρή πρόταση</label><textarea id="ruleText" placeholder="Για τις δημόσιες θέσεις, το κράτος πρέπει..."></textarea></div><div class="grid-2"><div class="field"><label for="ruleSolves">Ποιο πρόβλημα λύνει;</label><textarea id="ruleSolves"></textarea></div><div class="field"><label for="ruleRisk">Ποια νέα αδικία μπορεί να δημιουργήσει;</label><textarea id="ruleRisk"></textarea></div></div></div>
+  </div>
+  <div class="action-row"><button class="ghost prev-stage">Πίσω</button><button class="primary next-stage">Δοκιμή αντοχής</button></div>
+</section>
+
+<section class="stage" data-stage="5">
+  <div class="stage-hero"><div class="kicker">Δοκιμή αντοχής</div><h2>Τι συμβαίνει όταν ο κανόνας εφαρμοστεί σε συγκεκριμένες επιλογές;</h2><p class="lead">Τα παρακάτω είναι <strong>υποθετικά σύνθετα προφίλ</strong>, όχι ιστορικά πρόσωπα ή πηγές. Χρησιμοποιούνται για να φανερώσουν τις συνέπειες του κανόνα σου.</p><div class="step-guide"><div class="guide-item"><strong>Τι κάνεις</strong><p>Εφάρμοσε ακριβώς τον ίδιο κανόνα και στα τέσσερα προφίλ. Επίλεξε αποτέλεσμα και γράψε ποιο κριτήριο σε οδήγησε σε αυτό.</p></div><div class="guide-item"><strong>Γιατί κάνουμε δοκιμές</strong><p>Ένας κανόνας μπορεί να ακούγεται δίκαιος γενικά, αλλά στην εφαρμογή του να αποκλείει άδικα ανθρώπους ή να ευνοεί όσους έχουν γνωριμίες.</p></div><div class="guide-item"><strong>Τι δεν πρέπει να κάνεις</strong><p>Μην αλλάζεις τον κανόνα για να ταιριάξει σε κάθε πρόσωπο. Πρώτα εφάρμοσέ τον σταθερά και έπειτα αναθεώρησέ τον συνολικά.</p></div></div></div>
+  <div class="workspace"><div class="case-grid" id="caseGrid"></div><div class="card"><h3>Αναθεώρηση μετά τη δοκιμή</h3><div class="field"><label for="revisedRule">Θα άλλαζες κάτι στον κανόνα σου;</label><textarea id="revisedRule" placeholder="Γράψε την τελική, βελτιωμένη διατύπωση ή εξήγησε γιατί δεν χρειάζεται αλλαγή."></textarea></div></div>
+  <div class="action-row"><button class="ghost prev-stage">Πίσω</button><button class="primary next-stage">Τελική απόφαση</button></div></div>
+</section>
+
+<section class="stage" data-stage="6">
+  <div class="stage-hero"><div class="kicker">Δελτίο δημόσιας απόφασης</div><h2>Κατάληξε σε θέση που αντέχει στον αντίλογο.</h2><p class="lead">Η ποιότητα της απάντησης κρίνεται από τη χρήση των πηγών, την καθαρότητα του κανόνα και την αναγνώριση των συνεπειών — όχι από το αν επέλεξες μία συγκεκριμένη πλευρά.</p><div class="step-guide"><div class="guide-item"><strong>Τι κάνεις</strong><p>Διατύπωσε τελική θέση, κεντρικό ισχυρισμό, δύο τεκμήρια από διαφορετικές πηγές, αντίλογο και απάντηση.</p></div><div class="guide-item"><strong>Γιατί το κάνεις</strong><p>Ένα ιστορικό συμπέρασμα είναι ισχυρότερο όταν στηρίζεται σε τεκμήρια και αντιμετωπίζει σοβαρά την καλύτερη αντίθετη άποψη.</p></div><div class="guide-item"><strong>Πώς ολοκληρώνεις</strong><p>Αναγνώρισε ένα δίλημμα που παραμένει και εξήγησε τι σε έκανε να διατηρήσεις ή να αλλάξεις την αρχική σου θέση.</p></div></div></div>
+  <div class="workspace">
+    <div class="card"><div class="field-label">Τελική θέση</div><div class="choice-grid" id="finalChoices" style="margin-top:10px"></div></div>
+    <div class="card grid-2">
+      <div class="field"><label for="finalClaim">Κεντρικός ισχυρισμός</label><textarea id="finalClaim" placeholder="Η δημόσια διοίκηση πρέπει..."></textarea></div>
+      <div class="field"><label for="counterargument">Ισχυρότερος αντίλογος</label><textarea id="counterargument" placeholder="Κάποιος θα μπορούσε να υποστηρίξει ότι..."></textarea></div>
+      <div class="field"><label for="evidenceOne">Τεκμήριο 1</label><textarea id="evidenceOne" placeholder="Πηγή ...: συγκεκριμένο στοιχείο"></textarea></div>
+      <div class="field"><label for="evidenceTwo">Τεκμήριο 2</label><textarea id="evidenceTwo" placeholder="Πηγή ...: συγκεκριμένο στοιχείο"></textarea></div>
+      <div class="field"><label for="responseToCounter">Απάντηση στον αντίλογο</label><textarea id="responseToCounter"></textarea></div>
+      <div class="field"><label for="remainingDilemma">Ποιο δίλημμα παραμένει άλυτο;</label><textarea id="remainingDilemma"></textarea></div>
+    </div>
+    <div class="card"><h3>Μετατόπιση της σκέψης</h3><div class="compare"><div class="position-box"><span class="hint">Αρχική θέση</span><strong id="initialPositionText">—</strong></div><div class="arrow">→</div><div class="position-box"><span class="hint">Τελική θέση</span><strong id="finalPositionText">—</strong></div></div><div class="field" style="margin-top:16px"><label for="reflection">Τι σε έκανε να διατηρήσεις ή να αλλάξεις θέση;</label><textarea id="reflection"></textarea></div></div>
+    <div class="card"><h3>Προεπισκόπηση δελτίου</h3><div class="report-preview" id="reportPreview"></div></div>
+    <div class="action-row"><button class="ghost prev-stage">Πίσω</button><button class="secondary" id="copyBtn">Αντιγραφή δελτίου</button><button class="primary" id="finalPrintBtn">Εκτύπωση / PDF</button></div>
+  </div>
+</section>
+</main>
+</div>
+
+<footer>Παναγιώτης Δόμβρος, Εκπαιδευτικός‑Θεατρολόγος‑Επιμορφωτής ΤΠΕ, Διευθυντής 1ου Γυμνασίου Πυλαίας</footer>
+
+<div class="modal" id="teacherModal" role="dialog" aria-modal="true" aria-labelledby="teacherTitle"><div class="modal-card"><div class="modal-head"><div><div class="kicker">Σημείωμα εφαρμογής</div><h2 id="teacherTitle">Για τον/την εκπαιδευτικό</h2></div><button class="close" data-close="teacherModal" aria-label="Κλείσιμο">×</button></div>
+<p><strong>Πρωτότυπη παιδαγωγική σύλληψη:</strong> εργαστήριο τεκμηριωμένης δημόσιας απόφασης. Η εφαρμογή μετατοπίζει τη μάθηση από το σχήμα «τι ξέρω – τι θέλω – τι έμαθα» σε έναν κύκλο σχεδιασμού και ελέγχου πολιτικής.</p>
+<div class="teacher-flow"><div class="flow-step">Αρχική θέση</div><div class="flow-step">Ακρόαση πηγών</div><div class="flow-step">Στάθμιση κριτηρίων</div><div class="flow-step">Σύνταξη κανόνα</div><div class="flow-step">Δοκιμή συνεπειών</div><div class="flow-step">Αναθεώρηση</div></div>
+<div class="grid-2"><div><h3>Μαθησιακοί στόχοι</h3><ul><li>διάκριση ισχυρισμού και τεκμηρίου,</li><li>αναγνώριση συγκρουόμενων κριτηρίων ιστορικής απόφασης,</li><li>σύνδεση πηγών με πρόταση πολιτικής,</li><li>έλεγχος ανεπιθύμητων συνεπειών,</li><li>τεκμηριωμένη αναθεώρηση αρχικής άποψης.</li></ul></div><div><h3>Προτεινόμενη οργάνωση</h3><p>Μία ή δύο διδακτικές ώρες. Ομάδες 3–4 μαθητών με ρόλους: αναγνώστης πηγών, ελεγκτής τεκμηρίων, συνήγορος αντίλογου και γραμματέας απόφασης. Στην ολομέλεια συγκρίνονται οι κανόνες και όχι απλώς οι «πλευρές».</p><p class="hint">Τα τέσσερα προφίλ της δοκιμής είναι δηλωμένα ως υποθετικά και δεν πρέπει να αντιμετωπιστούν ως ιστορικά πρόσωπα.</p></div></div>
+</div></div>
+
+<div class="modal" id="creditsModal" role="dialog" aria-modal="true" aria-labelledby="creditsTitle"><div class="modal-card credits"><div class="modal-head"><div><div class="kicker">Προέλευση και άδεια</div><h2 id="creditsTitle">Συντελεστές</h2></div><button class="close" data-close="creditsModal" aria-label="Κλείσιμο">×</button></div>
+<h3>Αρχικό μαθησιακό αντικείμενο</h3><p><strong>«Αυτόχθονες και Ετερόχθονες»</strong>, έκδοση 1.0, 26.08.2019, Φωτόδεντρο Μαθησιακά Αντικείμενα (LOR).</p>
+<p><strong>Υπεύθυνη περιεχομένου / μέλος ομάδας παιδαγωγικού σχεδιασμού:</strong> Χαρίκλεια Ανδρεάδου, Συντονίστρια Εκπαιδευτικού Έργου ΠΕ70 Δασκάλων, MSc.</p>
+<p><strong>Μέλος ομάδας παιδαγωγικού σχεδιασμού / υπεύθυνος τεχνικού σχεδιασμού / τεχνική υλοποίηση:</strong> Ιωάννης Κασκαμανίδης, Εκπαιδευτικός ΠΕ70 Δασκάλων, PhD.</p>
+<p><strong>Υπεύθυνη περιεχομένου / ειδήμων γνωστικού αντικειμένου:</strong> Αιμιλία Σαλβάνου, Ιστορικός – Ερευνήτρια, PhD.</p>
+<p><strong>Συντονιστής ομάδας σχεδιασμού και ανάπτυξης / επιστημονικός υπεύθυνος παιδαγωγικού σχεδιασμού αντικειμένου:</strong> Αρμόδιος Τσιβάς, Συντονιστής Εκπαιδευτικού Έργου ΠΕ70 Δασκάλων, PhD.</p>
+<p><strong>Χορηγός άδειας χρήσης και εκδότης:</strong> ΙΤΥΕ «ΔΙΟΦΑΝΤΟΣ».</p>
+<h3>Νέα διαφοροποιημένη εφαρμογή</h3><p><strong>Πρωτότυπη παιδαγωγική σύλληψη, διαφοροποίηση, σχεδιασμός και ανάπτυξη εφαρμογής:</strong> Παναγιώτης Δόμβρος, Εκπαιδευτικός‑Θεατρολόγος‑Επιμορφωτής ΤΠΕ, Διευθυντής 1ου Γυμνασίου Πυλαίας.</p>
+<p>Διατηρούνται οι πηγές, οι βιβλιογραφικές αναφορές και η αναφορά στους αρχικούς συντελεστές. Η νέα ροή, το εργαστήριο απόφασης, η στάθμιση κριτηρίων, ο σχεδιασμός κανόνα, η δοκιμή αντοχής και η διεπαφή δημιουργήθηκαν εκ νέου.</p>
+<p><strong>Άδεια:</strong> CC BY‑NC‑SA 4.0. Το παράγωγο έργο διατίθεται με την ίδια άδεια.</p>
+</div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printReport"></div>
+<script>
+const SOURCES={"Α": {"title": "Η γελοιογραφία της διαμάχης", "kind": "Οπτική πηγή", "caption": "Γελοιογραφία της εποχής για τη διαμάχη αυτοχθόνων και ετεροχθόνων\n(Αθήνα, Γεννάδειος Βιβλιοθήκη)\nΙστορία του Ελληνικού Έθνους, Εκδοτική Αθηνών, Αθήνα 1977, τ. ΙΓ΄, σ. 460", "asset": "assets/autochthones-eterochthones.jpg", "prompt": "Ποιον παρουσιάζει ως ισχυρό και ποιον ως πιεζόμενο; Τι υπονοεί η χοάνη με τη λέξη «αυτοχθονισμός»;"}, "Β": {"title": "Η αίσθηση αδικίας των αυτοχθόνων", "kind": "Ιστορική ερμηνεία", "text": "«Από την πρώτη στιγμή που ξέσπασε η Επανάσταση, οι ετερόχθονες είχαν επισύρει την εχθρότητα εκείνων που αποστρέφονταν τους μισοδυτικούς τρόπους τους και τους φθονούσαν για τη γενικά ανώτερη μόρφωση τους. Οι συνθήκες όμως της δεκαετίας του 1830 έδωσαν πολιτικές και οικονομικές διαστάσεις σ' αυτό που είχε πρωτοεμφανιστεί ως τοπικιστική και πολιτιστική προκατάληψη. Επειδή υπερτερούσαν σε σύγκριση με τους περισσότερους αυτόχθονες ως προς τις ικανότητες που απαιτούσε η διοίκηση ενός κράτους δυτικού τύπου, και επειδή όσοι από αυτούς έφτασαν στην Ελλάδα σχετικά αργά δεν ταυτίστηκαν με κανένα από τα κόμματα, το Στέμμα είχε καθιερώσει την πολιτική να τους προτιμά για την επάνδρωση της κυβερνητικής γραφειοκρατίας. Για το πλήθος των οικονομικά εξασθενημένων παλαίμαχων αγωνιστών, για τους όποιους το κράτος δεν μπορούσε να μεριμνήσει ικανοποιητικά, όλα αυτά φαίνονταν κατάφωρη αδικία. Οι ετερόχθονες ταυτίστηκαν στη λαϊκή συνείδηση με την έννοια της ευμάρειας, ενώ οι αναγνωρισμένοι ήρωες της Επανάστασης, που πέθαναν πάμπτωχοι, όπως ο Ζαΐμης, ο Μαυρομμάτης και ο Φωτήλας, περιπτώσεις πού προβλήθηκαν έντονα, έγιναν σύμβολο της δυστυχίας των αυτοχθόνων.»\n\nPetropoulos J., Πολιτική και συγκρότηση κράτους στο Ελληνικό Βασίλειο (1833-1843), ΜΙΕΤ, Αθήνα 1985, σ. 612", "prompt": "Ποια σύγκρουση ανάμεσα στην ικανότητα και στην ανταμοιβή των αγωνιστών αναδεικνύεται;"}, "Γ": {"title": "Αξιοκρατία, πολιτική σκοπιμότητα και αποκλεισμός", "kind": "Ιστορική ερμηνεία", "text": "«Η παλαιά αντιπάθεια, που είχε τις καταβολές της στα Χρόνια του Αγώνα και είχε τη μορφή ως επί το πλείστον πολιτιστικής και τοπικιστικής εχθρικής προδιαθέσεως των ντόπιων κατά των ετεροχθόνων, οι όποιοι διέθεταν ανώτερη μόρφωση και δυτικούς τρόπους, είχε πάρει κατά την περίοδο της απόλυτης μοναρχίας οικονομικές και πολιτικές διαστάσεις, επειδή το στέμμα έδειχνε την προτίμησή του στους \"νεοφερμένους\" για την επάνδρωση του κρατικού μηχανισμού, παραμερίζοντας τους ντόπιους. Μολονότι, όπως εξηγήσαμε σε προηγούμενο κεφάλαιο, η προτίμηση αυτή βασιζόταν στην αρχή της αξιοκρατίας (οι ετερόχθονες ήταν ενημερωμένοι σε θέματα διοικήσεως ενός δυτικού τύπου κράτους) και εξυπηρετούσε πολιτικές σκοπιμότητες (οι ετερόχθονες, σε αντίθεση με τους αυτόχθονες, δε διέθεταν τοπική δύναμη, και γι' αυτό μπορούσε να βασίζεται σ' αυτούς περισσότερο το στέμμα), οι αυτόχθονες την θεωρούσαν άνιση και άδικη μεταχείριση, και στέρηση από τους ίδιους όλων εκείνων των απολαυών και ευεργετημάτων που θεωρούσαν ότι άνηκαν σ’ αυτούς.»\n\nΔιαμαντούρος Ν., «Περίοδος Συνταγματικής Μοναρχίας», Ιστορία του Ελληνικού Έθνους, Εκδοτική Αθηνών, Αθήνα 1977, τ. ΙΓ΄, σ. 110", "prompt": "Γιατί το Στέμμα προτιμούσε τους «νεοφερμένους» και γιατί οι αυτόχθονες το θεωρούσαν άδικο;"}, "Δ": {"title": "Δύο κέντρα του ελληνισμού", "kind": "Ιστορική ερμηνεία", "text": "«Η δημιουργία του ελληνικού κράτους το 1830 επέφερε το οριστικό ρήγμα στο ενιαίο σώμα του ελληνισμού, που είχε σαν κιβωτό του την Ορθοδοξία. Ως συνέπεια της ριζικής αυτής τομής ο πολιτικά πλέον κατακερματισμένος ελληνισμός απόκτησε δύο εθνικούς πόλους. Στην παλαιότερη πρωτεύουσα της οικουμενικής και της ελληνικής Ορθοδοξίας, την Κωνσταντινούπολη, προστέθηκε ένα νέο εθνικό κέντρο, η Αθήνα, πρωτεύουσα του ανεξάρτητου κράτους του ελληνικού έθνους. Η συνύπαρξη των δύο πόλων του γένους συμβόλιζε χαρακτηριστικά τη διαδικασία της αλλαγής του ιστορικού ρόλου του ελληνισμού και της ιδεολογίας του, από τον οικουμενισμό των πολυεθνικών θεοκρατικών αυτοκρατοριών στην εθνική αποκλειστικότητα του νεοτέρου ευρωπαϊκού έθνους-κράτους.»\n\nΚιτρομιλίδης Π., «Το ελληνικό κράτος ως εθνικό κέντρο», Τσαούσης Δ.(επιμ.), Ελληνισμός και ελληνικότητα, Εστία, Αθήνα 1983, σ. 148", "prompt": "Πώς άλλαξε η ίδρυση του κράτους τη σχέση ανάμεσα στην Αθήνα και στους Έλληνες έξω από τα σύνορά του;"}, "Ε": {"title": "Ο Κολοκοτρώνης για τους Φαναριώτες", "kind": "Οπτικοακουστική πηγή", "caption": "«Ο Θ. Κολοκοτρώνης για τους Φαναριώτες» (3.31΄)\nΝΕΟΤΕΡΗ ΕΛΛΗΝΙΚΗ ΠΟΛΙΤΙΚΗ ΙΣΤΟΡΙΑ\nΚύκλος: Α Επεισόδιο: 0011 \nΑπό τη Βαυαροκρατία στη Συνταγματική Μοναρχία 1833-1862\nΕΡΤ, 1989", "asset": "assets/kolokotronis-fanariotes.mp4", "poster": "assets/video-poster.jpg", "prompt": "Ποια στάση απέναντι στους μορφωμένους ετερόχθονες εκφράζεται και ποια εμπειρία μπορεί να την εξηγεί;"}};
+const STAGES=['Εισαγωγή','Αρχική θέση','Πηγές','Κριτήρια','Κανόνας','Δοκιμή','Απόφαση'];
+const POSITIONS={
+  local:'Προτεραιότητα στους αυτόχθονες',
+  merit:'Επιλογή κυρίως με βάση τις ικανότητες',
+  mixed:'Μικτός κανόνας που συνδυάζει κριτήρια',
+  undecided:'Χρειάζομαι περισσότερα τεκμήρια'
+};
+const POSITION_INFO={
+  local:'Οι θυσίες και η αίσθηση αδικίας πρέπει να έχουν καθοριστικό βάρος.',
+  merit:'Η διοίκηση χρειάζεται τους καταλληλότερους, ανεξάρτητα από τόπο προέλευσης.',
+  mixed:'Χρειάζεται συνδυασμός ικανότητας, προσφοράς και δίκαιης διαδικασίας.',
+  undecided:'Δεν αρκεί ακόμη η αρχική μου γνώση για να αποφασίσω.'
+};
+const CRITERIA={
+  justice:'Δικαιοσύνη προς αγωνιστές και ντόπιους',
+  competence:'Ικανότητα διοίκησης',
+  independence:'Ανεξαρτησία από τοπικά δίκτυα',
+  unity:'Ενότητα του ελληνισμού',
+  unclear:'Δεν με βοηθά να αποφασίσω'
+};
+const BOARD_CRITERIA=['justice','competence','independence','unity'];
+const RULE_PIECES=[
+  ['skills','να απαιτεί αποδεδειγμένες γνώσεις και ικανότητες'],
+  ['service','να αναγνωρίζει τη συμμετοχή στον Αγώνα χωρίς να τη μετατρέπει σε αυτόματη πρόσληψη'],
+  ['transparent','να εφαρμόζει διαφανή και κοινή διαδικασία επιλογής'],
+  ['outside','να επιτρέπει τη συμμετοχή Ελλήνων από περιοχές έξω από τα σύνορα'],
+  ['support','να προβλέπει χωριστή κοινωνική στήριξη για οικονομικά αδύναμους αγωνιστές'],
+  ['transition','να χρησιμοποιεί έναν προσωρινό μεταβατικό κανόνα ώσπου να οργανωθεί η διοίκηση']
+];
+const PROFILES=[
+  {id:'p1',name:'Προφίλ Α',tag:'Αυτόχθονας αγωνιστής',facts:['Πολέμησε στην Επανάσταση','Έχει περιορισμένη σχολική μόρφωση','Ζητά θέση γραφέα στη διοίκηση']},
+  {id:'p2',name:'Προφίλ Β',tag:'Μορφωμένος ετερόχθονας',facts:['Γεννήθηκε σε περιοχή έξω από τα σύνορα','Έχει σπουδές και διοικητική εμπειρία','Δεν διαθέτει τοπικές πολιτικές διασυνδέσεις']},
+  {id:'p3',name:'Προφίλ Γ',tag:'Αγωνιστής από εκτός συνόρων περιοχή',facts:['Πολέμησε στον Αγώνα','Η ιδιαίτερη πατρίδα του έμεινε έξω από το κράτος','Έχει βασική μόρφωση και ζητά δημόσια θέση']},
+  {id:'p4',name:'Προφίλ Δ',tag:'Ντόπιος με ισχυρές γνωριμίες',facts:['Γεννήθηκε μέσα στα σύνορα','Έχει καλή μόρφωση','Συνδέεται με ισχυρό τοπικό πολιτικό δίκτυο']}
+];
+const defaultState={stage:0,studentName:'',studentClass:'',initialPosition:'',initialReason:'',activeSource:'Α',sourceReviews:{},weights:{justice:2,competence:2,independence:1,unity:2},rulePieces:[],otherRulePiece:'',ruleText:'',ruleSolves:'',ruleRisk:'',cases:{},revisedRule:'',finalPosition:'',finalClaim:'',counterargument:'',evidenceOne:'',evidenceTwo:'',responseToCounter:'',remainingDilemma:'',reflection:''};
+let state=loadState();
+function loadState(){try{return {...structuredClone(defaultState),...JSON.parse(localStorage.getItem('hist417DecisionLab')||'{}')}}catch(e){return structuredClone(defaultState)}}
+function save(){localStorage.setItem('hist417DecisionLab',JSON.stringify(state));updateProgress();updateNav();updateReport()}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),1800)}
+function esc(s=''){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function choiceMarkup(name,selected){return Object.entries(POSITIONS).map(([key,label])=>`<div class="choice"><input type="radio" name="${name}" id="${name}-${key}" value="${key}" ${selected===key?'checked':''}><label for="${name}-${key}"><strong>${label}</strong><span>${POSITION_INFO[key]}</span></label></div>`).join('')}
+function renderNav(){document.getElementById('stageNav').innerHTML=STAGES.map((s,i)=>`<button class="stage-btn" data-go="${i}"><span class="num">${i+1}</span><span>${s}</span><span class="done">✓</span></button>`).join('')}
+function stageComplete(i){
+ if(i===0)return !!(state.studentName||state.studentClass);
+ if(i===1)return !!state.initialPosition&&state.initialReason.trim().length>5;
+ if(i===2)return Object.keys(SOURCES).every(k=>state.sourceReviews[k]?.criterion&&state.sourceReviews[k]?.evidence?.trim());
+ if(i===3)return BOARD_CRITERIA.every(k=>state.weights[k]);
+ if(i===4)return state.ruleText.trim().length>12&&state.ruleSolves.trim().length>5&&state.ruleRisk.trim().length>5;
+ if(i===5)return PROFILES.every(p=>state.cases[p.id]?.decision)&&state.revisedRule.trim().length>8;
+ if(i===6)return !!state.finalPosition&&state.finalClaim.trim().length>8&&state.evidenceOne.trim().length>5&&state.evidenceTwo.trim().length>5;
+ return false;
+}
+function updateNav(){document.querySelectorAll('.stage-btn').forEach((b,i)=>{b.classList.toggle('active',i===state.stage);b.classList.toggle('complete',stageComplete(i))})}
+function showStage(i){state.stage=Math.max(0,Math.min(STAGES.length-1,Number(i)));document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('active',Number(s.dataset.stage)===state.stage));updateNav();save();window.scrollTo({top:0,behavior:'smooth'});if(state.stage===3)renderBoard();if(state.stage===5)renderCases();if(state.stage===6)updateReport()}
+function updateProgress(){const complete=STAGES.filter((_,i)=>stageComplete(i)).length;document.getElementById('progressBar').style.width=`${Math.round(complete/STAGES.length*100)}%`}
+function bindSimple(id,key,event='input'){const el=document.getElementById(id);el.value=state[key]||'';el.addEventListener(event,e=>{state[key]=e.target.value;save();if(key==='otherRulePiece'||key==='ruleText')renderRulePreview()})}
+function renderSources(){
+ document.getElementById('sourceTabs').innerHTML=Object.entries(SOURCES).map(([k,s])=>`<button class="source-tab ${state.activeSource===k?'active':''} ${state.sourceReviews[k]?.criterion?'reviewed':''}" data-source="${k}"><span class="letter">${k}</span><span><strong>${s.title}</strong><br><small>${s.kind}</small></span></button>`).join('');
+ renderActiveSource();
+}
+function renderActiveSource(){
+ const k=state.activeSource,s=SOURCES[k],r=state.sourceReviews[k]||{};
+ const content=s.text?`<details class="source-text" open><summary>Πλήρες κείμενο της πηγής</summary><div class="full-text">${esc(s.text)}</div></details>`:s.asset.endsWith('.jpg')?`<div class="source-media"><img src="${s.asset}" alt="Γελοιογραφία για τη διαμάχη αυτοχθόνων και ετεροχθόνων"><div class="caption">${esc(s.caption)}</div></div>`:`<div class="source-media"><video controls preload="metadata" poster="${s.poster}"><source src="${s.asset}" type="video/mp4">Το πρόγραμμα περιήγησης δεν υποστηρίζει το βίντεο.</video><div class="caption">${esc(s.caption)}</div></div>`;
+ document.getElementById('sourceCard').innerHTML=`<div class="source-head"><div><span class="badge">Πηγή ${k} · ${s.kind}</span><h3 style="margin-top:9px">${s.title}</h3></div></div>${content}<div class="notice"><strong>Ερώτημα ακρόασης:</strong> ${s.prompt}</div><div class="review-box"><h3>Καταχώριση τεκμηρίου</h3><div class="field-label">Ποιο κριτήριο ενισχύει περισσότερο;</div><div class="criteria-grid">${Object.entries(CRITERIA).map(([ck,cl])=>`<div class="criterion"><input type="radio" name="criterion-${k}" id="criterion-${k}-${ck}" value="${ck}" ${r.criterion===ck?'checked':''}><label for="criterion-${k}-${ck}">${cl}</label></div>`).join('')}</div><div class="field" style="margin-top:13px"><label for="sourceEvidence">Συγκεκριμένο τεκμήριο από την πηγή</label><textarea id="sourceEvidence" placeholder="Μην γράψεις γενική περίληψη. Κατάγραψε τη φράση, την εικόνα ή την ιδέα που επηρεάζει την απόφασή σου.">${esc(r.evidence||'')}</textarea></div><div class="grid-2" style="margin-top:13px"><div><div class="field-label">Βεβαιότητα</div><div class="confidence">${[['low','Χαμηλή'],['mid','Μέτρια'],['high','Υψηλή']].map(([v,l])=>`<label><input type="radio" name="confidence-${k}" value="${v}" ${r.confidence===v?'checked':''}>${l}</label>`).join('')}</div></div><div class="field"><label for="sourceNote">Τι αλλάζει στη σκέψη σου;</label><input id="sourceNote" type="text" value="${esc(r.note||'')}" placeholder="π.χ. Βλέπω ότι..."></div></div><div class="action-row"><span class="hint">Η πηγή θα εμφανιστεί στον πίνακα κριτηρίων.</span><button class="primary" id="saveSource">Καταχώριση πηγής ${k}</button></div></div>`;
+ document.querySelectorAll(`input[name="criterion-${k}"]`).forEach(el=>el.addEventListener('change',e=>{state.sourceReviews[k]={...(state.sourceReviews[k]||{}),criterion:e.target.value};save()}));
+ document.querySelectorAll(`input[name="confidence-${k}"]`).forEach(el=>el.addEventListener('change',e=>{state.sourceReviews[k]={...(state.sourceReviews[k]||{}),confidence:e.target.value};save()}));
+ document.getElementById('sourceEvidence').addEventListener('input',e=>{state.sourceReviews[k]={...(state.sourceReviews[k]||{}),evidence:e.target.value};save()});
+ document.getElementById('sourceNote').addEventListener('input',e=>{state.sourceReviews[k]={...(state.sourceReviews[k]||{}),note:e.target.value};save()});
+ document.getElementById('saveSource').addEventListener('click',()=>{if(!state.sourceReviews[k]?.criterion||!state.sourceReviews[k]?.evidence?.trim()){toast('Επίλεξε κριτήριο και γράψε συγκεκριμένο τεκμήριο.');return}save();renderSources();toast(`Η πηγή ${k} καταχωρίστηκε.`)});
+}
+function renderBoard(){
+ document.getElementById('criteriaBoard').innerHTML=BOARD_CRITERIA.map(key=>{const chips=Object.entries(state.sourceReviews).filter(([,r])=>r.criterion===key).map(([s])=>`<span class="evidence-chip">Πηγή ${s}</span>`).join('')||'<span class="hint">Δεν έχει τοποθετηθεί πηγή εδώ.</span>';return `<div class="criterion-card"><h3>${CRITERIA[key]}</h3><div class="evidence-chips">${chips}</div><div class="field-label">Βάρος στην τελική απόφαση</div><div class="weight-set">${[1,2,3].map(v=>`<button data-weight="${key}" data-value="${v}" class="${Number(state.weights[key])===v?'active':''}">${['Χαμηλό','Μέτριο','Υψηλό'][v-1]}</button>`).join('')}</div></div>`}).join('');
+ document.querySelectorAll('[data-weight]').forEach(b=>b.addEventListener('click',()=>{state.weights[b.dataset.weight]=Number(b.dataset.value);save();renderBoard()}));
+ const max=Math.max(...BOARD_CRITERIA.map(k=>state.weights[k]||0));const top=BOARD_CRITERIA.filter(k=>(state.weights[k]||0)===max).map(k=>CRITERIA[k]);document.getElementById('weightSummary').innerHTML=`<h3>Τι δείχνει η στάθμισή σου;</h3><p>Μεγαλύτερο βάρος δίνεις: <strong>${top.join(' και ')}</strong>.</p><p style="margin-bottom:0">Έλεγξε αν τα τεκμήριά σου στηρίζουν πράγματι αυτή την προτεραιότητα ή αν χρειάζεται να επιστρέψεις στις πηγές.</p>`;
+}
+function renderRulePieces(){document.getElementById('rulePieces').innerHTML=RULE_PIECES.map(([id,label])=>`<label class="check-item"><input type="checkbox" value="${id}" ${state.rulePieces.includes(id)?'checked':''}><span>${label}</span></label>`).join('');document.querySelectorAll('#rulePieces input').forEach(el=>el.addEventListener('change',()=>{state.rulePieces=[...document.querySelectorAll('#rulePieces input:checked')].map(x=>x.value);save();renderRulePreview()}));renderRulePreview()}
+function renderRulePreview(){const parts=RULE_PIECES.filter(([id])=>state.rulePieces.includes(id)).map(([,l])=>l);if(state.otherRulePiece.trim())parts.push(state.otherRulePiece.trim());document.getElementById('rulePreview').textContent=parts.length?'Για τις δημόσιες θέσεις, το κράτος πρέπει '+parts.join(', ') + '.':'Επίλεξε στοιχεία ή γράψε τον δικό σου κανόνα.'}
+function renderCases(){document.getElementById('caseGrid').innerHTML=PROFILES.map(p=>{const r=state.cases[p.id]||{};return `<article class="profile-card"><span class="profile-tag">${p.tag}</span><h3>${p.name}</h3><ul>${p.facts.map(f=>`<li>${f}</li>`).join('')}</ul><div class="field-label">Με βάση τον κανόνα σου:</div><div class="decision-row">${[['yes','Επιλέγεται'],['no','Δεν επιλέγεται'],['more','Χρειάζομαι στοιχεία']].map(([v,l])=>`<div><input type="radio" name="decision-${p.id}" id="decision-${p.id}-${v}" value="${v}" ${r.decision===v?'checked':''}><label for="decision-${p.id}-${v}">${l}</label></div>`).join('')}</div><div class="field"><label for="case-note-${p.id}">Ποιο κριτήριο σε οδήγησε;</label><input id="case-note-${p.id}" type="text" value="${esc(r.note||'')}"></div></article>`}).join('');PROFILES.forEach(p=>{document.querySelectorAll(`input[name="decision-${p.id}"]`).forEach(el=>el.addEventListener('change',e=>{state.cases[p.id]={...(state.cases[p.id]||{}),decision:e.target.value};save()}));document.getElementById(`case-note-${p.id}`).addEventListener('input',e=>{state.cases[p.id]={...(state.cases[p.id]||{}),note:e.target.value};save()})})}
+function reportText(){return `ΔΕΛΤΙΟ ΔΗΜΟΣΙΑΣ ΑΠΟΦΑΣΗΣ\nΑυτόχθονες και Ετερόχθονες\n\nΟνοματεπώνυμο/Ομάδα: ${state.studentName||'—'}\nΤμήμα: ${state.studentClass||'—'}\n\nΑρχική θέση: ${POSITIONS[state.initialPosition]||'—'}\nΤελική θέση: ${POSITIONS[state.finalPosition]||'—'}\n\nΤελικός κανόνας:\n${state.revisedRule||state.ruleText||'—'}\n\nΚεντρικός ισχυρισμός:\n${state.finalClaim||'—'}\n\nΤεκμήριο 1:\n${state.evidenceOne||'—'}\n\nΤεκμήριο 2:\n${state.evidenceTwo||'—'}\n\nΑντίλογος:\n${state.counterargument||'—'}\n\nΑπάντηση στον αντίλογο:\n${state.responseToCounter||'—'}\n\nΔίλημμα που παραμένει:\n${state.remainingDilemma||'—'}\n\nΜετατόπιση σκέψης:\n${state.reflection||'—'}`}
+function updateReport(){
+ const initial=POSITIONS[state.initialPosition]||'—',final=POSITIONS[state.finalPosition]||'—';const i=document.getElementById('initialPositionText'),f=document.getElementById('finalPositionText');if(i)i.textContent=initial;if(f)f.textContent=final;
+ const preview=document.getElementById('reportPreview');if(preview)preview.innerHTML=`<dl><dt>Ομάδα / μαθητής</dt><dd>${esc(state.studentName||'—')}</dd><dt>Τμήμα</dt><dd>${esc(state.studentClass||'—')}</dd><dt>Αρχική θέση</dt><dd>${esc(initial)}</dd><dt>Τελική θέση</dt><dd>${esc(final)}</dd><dt>Τελικός κανόνας</dt><dd>${esc(state.revisedRule||state.ruleText||'—')}</dd><dt>Κεντρικός ισχυρισμός</dt><dd>${esc(state.finalClaim||'—')}</dd><dt>Τεκμήρια</dt><dd>${esc(state.evidenceOne||'—')}\n\n${esc(state.evidenceTwo||'—')}</dd><dt>Αντίλογος</dt><dd>${esc(state.counterargument||'—')}</dd><dt>Απάντηση</dt><dd>${esc(state.responseToCounter||'—')}</dd><dt>Άλυτο δίλημμα</dt><dd>${esc(state.remainingDilemma||'—')}</dd></dl>`;
+ document.getElementById('printReport').innerHTML=`<h1>Ποιος χωράει στο νέο κράτος;</h1><p><strong>Δελτίο δημόσιας απόφασης — Αυτόχθονες και Ετερόχθονες</strong></p><div class="print-meta"><div><strong>Ονοματεπώνυμο/Ομάδα:</strong><br>${esc(state.studentName||'—')}</div><div><strong>Τμήμα:</strong><br>${esc(state.studentClass||'—')}</div><div><strong>Ημερομηνία:</strong><br>${new Date().toLocaleDateString('el-GR')}</div></div><div class="print-block"><h2>Μετατόπιση θέσης</h2><p><strong>Αρχική:</strong> ${esc(initial)}<br><strong>Τελική:</strong> ${esc(final)}</p><p>${esc(state.reflection||'—')}</p></div><div class="print-block"><h2>Τελικός κανόνας</h2><p>${esc(state.revisedRule||state.ruleText||'—')}</p><p><strong>Πρόβλημα που λύνει:</strong> ${esc(state.ruleSolves||'—')}<br><strong>Κίνδυνος νέας αδικίας:</strong> ${esc(state.ruleRisk||'—')}</p></div><div class="print-block"><h2>Τεκμηρίωση</h2><p><strong>Κεντρικός ισχυρισμός:</strong> ${esc(state.finalClaim||'—')}</p><p><strong>Τεκμήριο 1:</strong> ${esc(state.evidenceOne||'—')}</p><p><strong>Τεκμήριο 2:</strong> ${esc(state.evidenceTwo||'—')}</p></div><div class="print-block"><h2>Αντίλογος και όρια</h2><p><strong>Αντίλογος:</strong> ${esc(state.counterargument||'—')}</p><p><strong>Απάντηση:</strong> ${esc(state.responseToCounter||'—')}</p><p><strong>Δίλημμα που παραμένει:</strong> ${esc(state.remainingDilemma||'—')}</p></div><div class="print-footer"><p>Νέα παιδαγωγική σύλληψη και ανάπτυξη: Παναγιώτης Δόμβρος. Βασισμένο στο μαθησιακό αντικείμενο «Αυτόχθονες και Ετερόχθονες» (Φωτόδεντρο, 2019), CC BY‑NC‑SA 4.0.</p></div>`;
+}
+function init(){
+ renderNav();document.getElementById('initialChoices').innerHTML=choiceMarkup('initialPosition',state.initialPosition);document.getElementById('finalChoices').innerHTML=choiceMarkup('finalPosition',state.finalPosition);
+ ['studentName','studentClass','initialReason','otherRulePiece','ruleText','ruleSolves','ruleRisk','revisedRule','finalClaim','counterargument','evidenceOne','evidenceTwo','responseToCounter','remainingDilemma','reflection'].forEach(id=>bindSimple(id,id));
+ document.querySelectorAll('input[name="initialPosition"]').forEach(el=>el.addEventListener('change',e=>{state.initialPosition=e.target.value;save()}));document.querySelectorAll('input[name="finalPosition"]').forEach(el=>el.addEventListener('change',e=>{state.finalPosition=e.target.value;save()}));
+ renderSources();renderBoard();renderRulePieces();renderCases();showStage(state.stage);
+ document.getElementById('stageNav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)showStage(b.dataset.go)});document.querySelectorAll('.next-stage').forEach(b=>b.addEventListener('click',()=>showStage(state.stage+1)));document.querySelectorAll('.prev-stage').forEach(b=>b.addEventListener('click',()=>showStage(state.stage-1)));
+ document.getElementById('sourceTabs').addEventListener('click',e=>{const b=e.target.closest('[data-source]');if(b){state.activeSource=b.dataset.source;save();renderSources()}});
+ document.getElementById('teacherBtn').addEventListener('click',()=>document.getElementById('teacherModal').classList.add('open'));document.getElementById('creditsBtn').addEventListener('click',()=>document.getElementById('creditsModal').classList.add('open'));document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.close).classList.remove('open')));document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+ const doPrint=()=>{updateReport();window.print()};document.getElementById('printBtn').addEventListener('click',doPrint);document.getElementById('finalPrintBtn').addEventListener('click',doPrint);
+ document.getElementById('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(reportText());toast('Το δελτίο αντιγράφηκε.')}catch(e){toast('Η αντιγραφή δεν επιτρέπεται σε αυτό το περιβάλλον.')}});
+ document.getElementById('resetBtn').addEventListener('click',()=>{if(confirm('Να διαγραφούν όλες οι απαντήσεις και να αρχικοποιηθεί η εφαρμογή;')){localStorage.removeItem('hist417DecisionLab');state=structuredClone(defaultState);location.reload()}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'))});
+ updateProgress();updateNav();updateReport();
+}
+init();
+</script>
+</body>
+</html>
